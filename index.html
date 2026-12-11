@@ -1,0 +1,4724 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perpustakaan Syariah dan Hukum</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f5;
+    color:#26332e;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none !important;
+}
+
+
+/* =====================================================
+   HALAMAN AWAL
+===================================================== */
+
+#startPage{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #063b2d,
+        #0d8060
+    );
+}
+
+.start-card{
+    width:850px;
+    max-width:100%;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:50px;
+
+    text-align:center;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.25);
+}
+
+.logo{
+    width:90px;
+    height:90px;
+
+    margin:auto;
+    margin-bottom:20px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#064e3b;
+
+    font-size:45px;
+
+    color:white;
+}
+
+.start-card h1{
+    color:#064e3b;
+
+    margin-bottom:10px;
+
+    font-size:30px;
+}
+
+.start-card p{
+    color:#6b7280;
+
+    margin-bottom:30px;
+}
+
+.start-buttons{
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:20px;
+
+    max-width:600px;
+
+    margin:auto;
+}
+
+.start-buttons button{
+    padding:16px;
+
+    border:0;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    font-size:15px;
+}
+
+.login-start{
+    background:#064e3b;
+
+    color:white;
+}
+
+.register-start{
+    background:#e7f3ef;
+
+    color:#064e3b;
+}
+
+
+/* =====================================================
+   FORM LOGIN / REGISTER
+===================================================== */
+
+.form-page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    background:#f4f6f5;
+}
+
+.form-card{
+
+    width:520px;
+
+    max-width:100%;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.12);
+}
+
+.form-title{
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+.form-title h2{
+
+    color:#064e3b;
+
+    margin-bottom:5px;
+}
+
+.form-title p{
+
+    color:#777;
+
+    font-size:14px;
+}
+
+.form-group{
+
+    margin-bottom:15px;
+}
+
+.form-group label{
+
+    display:block;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ccd4d0;
+
+    border-radius:8px;
+
+    outline:none;
+}
+
+
+.password-wrap{display:flex;gap:8px;align-items:center;}
+.password-wrap input{flex:1;min-width:0;}
+.toggle-password{padding:11px 13px;border:1px solid #ccd4d0;border-radius:8px;background:#f8faf9;color:#064e3b;white-space:nowrap;}
+.field-feedback{font-size:12px;margin-top:6px;}
+.field-feedback.ok{color:#166534}.field-feedback.bad{color:#991b1b}
+.action.edit{background:#dbeafe;color:#1d4ed8;}
+.form-group input:focus,
+.form-group select:focus{
+
+    border-color:#087f5b;
+}
+
+.main-btn,
+.back-btn{
+
+    width:100%;
+
+    padding:12px;
+
+    border:0;
+
+    border-radius:8px;
+
+    margin-top:7px;
+
+    font-weight:bold;
+}
+
+.main-btn{
+
+    background:#064e3b;
+
+    color:white;
+}
+
+.back-btn{
+
+    background:#e9eceb;
+
+    color:#333;
+}
+
+.message{
+
+    padding:11px;
+
+    border-radius:8px;
+
+    margin-bottom:15px;
+
+    text-align:center;
+
+    font-size:14px;
+}
+
+.message.error{
+
+    background:#fee2e2;
+
+    color:#991b1b;
+}
+
+.message.success{
+
+    background:#dcfce7;
+
+    color:#166534;
+}
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+.dashboard{
+
+    min-height:100vh;
+
+    background:#f4f6f5;
+}
+
+.topbar{
+
+    height:72px;
+
+    background:#064e3b;
+
+    color:white;
+
+    padding:
+    0 28px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.topbar h2{
+
+    font-size:19px;
+}
+
+.topbar p{
+
+    font-size:12px;
+
+    opacity:.8;
+
+    margin-top:4px;
+}
+
+.top-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.logout{
+
+    background:transparent;
+
+    border:1px solid white;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:7px;
+}
+
+.logout:hover{
+
+    background:white;
+
+    color:#064e3b;
+}
+
+.dashboard-body{
+
+    display:flex;
+
+    min-height:
+    calc(100vh - 72px);
+}
+
+.sidebar{
+
+    width:245px;
+
+    background:#073b2e;
+
+    padding:18px 10px;
+}
+
+.sidebar-title{
+
+    color:white;
+
+    font-size:11px;
+
+    opacity:.6;
+
+    padding:10px 13px;
+
+    text-transform:uppercase;
+}
+
+.menu-item{
+
+    width:100%;
+
+    border:0;
+
+    background:transparent;
+
+    color:white;
+
+    text-align:left;
+
+    padding:12px 14px;
+
+    border-radius:8px;
+
+    margin-bottom:4px;
+
+    font-size:14px;
+}
+
+.menu-item:hover,
+.menu-item.active{
+
+    background:#0b624b;
+}
+
+.main-content{
+
+    flex:1;
+
+    padding:30px;
+
+    min-width:0;
+}
+
+.content-section{
+
+    display:none;
+}
+
+.content-section.active{
+
+    display:block;
+}
+
+.page-title{
+
+    margin-bottom:22px;
+}
+
+.page-title h2{
+
+    color:#064e3b;
+
+    margin-bottom:5px;
+}
+
+.page-title p{
+
+    color:#737b78;
+
+    font-size:14px;
+}
+
+
+/* =====================================================
+   STATISTIK
+===================================================== */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(190px,1fr)
+    );
+
+    gap:18px;
+
+    margin-bottom:25px;
+}
+
+.stat-card{
+
+    background:white;
+
+    padding:22px;
+
+    border-radius:12px;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,.06);
+}
+
+.stat-card h3{
+
+    font-size:13px;
+
+    color:#737b78;
+
+    margin-bottom:10px;
+}
+
+.stat-card strong{
+
+    color:#064e3b;
+
+    font-size:28px;
+}
+
+
+/* =====================================================
+   CARD INFORMASI
+===================================================== */
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(220px,1fr)
+    );
+
+    gap:18px;
+}
+
+.info-card{
+
+    background:white;
+
+    padding:22px;
+
+    border-radius:12px;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,.06);
+}
+
+.info-card h3{
+
+    color:#064e3b;
+
+    margin-bottom:8px;
+}
+
+.info-card p{
+
+    color:#66706c;
+
+    font-size:14px;
+
+    line-height:1.5;
+}
+
+
+/* =====================================================
+   BUKU
+===================================================== */
+
+.search{
+
+    width:100%;
+
+    padding:13px;
+
+    border:
+    1px solid #ccd4d0;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+    outline:none;
+}
+
+.book-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fill,
+        minmax(235px,1fr)
+    );
+
+    gap:18px;
+}
+
+.book-card{
+
+    background:white;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,.06);
+}
+
+.book-cover{
+
+    height:125px;
+
+    border-radius:9px;
+
+    background:#e8f3ef;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:48px;
+
+    margin-bottom:14px;
+}
+
+.book-card h3{
+
+    color:#064e3b;
+
+    font-size:17px;
+
+    margin-bottom:10px;
+}
+
+.book-card p{
+
+    font-size:13px;
+
+    color:#66706c;
+
+    margin-bottom:5px;
+}
+
+.book-card button{
+
+    width:100%;
+
+    padding:10px;
+
+    border:0;
+
+    border-radius:7px;
+
+    background:#064e3b;
+
+    color:white;
+
+    margin-top:10px;
+}
+
+.book-card button:disabled{
+
+    background:#a2aaa6;
+
+    cursor:not-allowed;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-box{
+
+    background:white;
+
+    border-radius:12px;
+
+    overflow:auto;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,.06);
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:650px;
+}
+
+th,
+td{
+
+    padding:13px 14px;
+
+    border-bottom:
+    1px solid #edf0ef;
+
+    text-align:left;
+
+    font-size:13px;
+}
+
+th{
+
+    background:#064e3b;
+
+    color:white;
+}
+
+.status{
+
+    display:inline-block;
+
+    padding:5px 9px;
+
+    border-radius:20px;
+
+    background:#e8f5ed;
+
+    color:#166534;
+
+    font-size:12px;
+}
+
+.status.wait{
+
+    background:#fff7d6;
+
+    color:#8a6500;
+}
+
+.status.reject{
+
+    background:#fee2e2;
+
+    color:#991b1b;
+}
+
+.status.returned{
+
+    background:#e5e7eb;
+
+    color:#4b5563;
+}
+
+.action{
+
+    border:0;
+
+    border-radius:6px;
+
+    padding:7px 10px;
+
+    margin:2px;
+
+    font-size:12px;
+}
+
+.approve{
+
+    background:#dcfce7;
+
+    color:#166534;
+}
+
+.reject{
+
+    background:#fee2e2;
+
+    color:#991b1b;
+}
+
+.empty{
+
+    text-align:center;
+
+    padding:30px;
+
+    color:#777;
+}
+
+
+/* =====================================================
+   PANEL
+===================================================== */
+
+.panel{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:12px;
+
+    max-width:700px;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,.06);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:800px){
+
+    .topbar{
+
+        height:auto;
+
+        padding:15px;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:12px;
+    }
+
+    .top-right{
+
+        width:100%;
+
+        justify-content:space-between;
+    }
+
+    .dashboard-body{
+
+        flex-direction:column;
+    }
+
+    .sidebar{
+
+        width:100%;
+
+        display:flex;
+
+        overflow-x:auto;
+
+        padding:8px;
+    }
+
+    .sidebar-title{
+
+        display:none;
+    }
+
+    .menu-item{
+
+        min-width:150px;
+
+        text-align:center;
+
+        white-space:nowrap;
+    }
+
+    .main-content{
+
+        padding:20px;
+    }
+}
+
+@media(max-width:600px){
+
+    .start-card{
+
+        padding:30px 20px;
+    }
+
+    .start-buttons{
+
+        grid-template-columns:1fr;
+    }
+
+    .start-card h1{
+
+        font-size:23px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     MENU AWAL
+===================================================== -->
+
+<section id="startPage">
+
+    <div class="start-card">
+
+        <div class="logo">
+            📚
+        </div>
+
+        <h1>
+            Perpustakaan Syariah dan Hukum
+        </h1>
+
+        <p>
+            Sistem Informasi Peminjaman Buku
+        </p>
+
+        <div class="start-buttons">
+
+            <button
+                class="login-start"
+                onclick="showPage('loginPage')">
+
+                🔐 LOGIN
+
+            </button>
+
+            <button
+                class="register-start"
+                onclick="showPage('registerPage')">
+
+                📝 DAFTAR
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LOGIN
+===================================================== -->
+
+<section
+    id="loginPage"
+    class="form-page hidden">
+
+    <div class="form-card">
+
+        <div class="form-title">
+
+            <h2>
+                Login
+            </h2>
+
+            <p>
+                Masuk ke sistem perpustakaan
+            </p>
+
+        </div>
+
+
+        <div
+            id="loginMessage"
+            class="message hidden">
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                NIM / Username
+            </label>
+
+            <input
+                id="loginIdentity"
+                type="text"
+                placeholder="Masukkan NIM atau username"
+                oninput="checkLoginPassword()">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <div class="password-wrap">
+                <input id="loginPassword" type="password" placeholder="Masukkan password" oninput="checkLoginPassword()">
+                <button type="button" class="toggle-password" onclick="togglePassword('loginPassword',this)">👁 Lihat</button>
+            </div>
+            <div id="loginPasswordFeedback" class="field-feedback"></div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Login Sebagai
+            </label>
+
+            <select id="loginRole" onchange="checkLoginPassword()">
+
+                <option value="user">
+                    User
+                </option>
+
+                <option value="admin">
+                    Admin
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            class="main-btn"
+            onclick="login()">
+
+            MASUK
+
+        </button>
+
+
+        <button
+            class="back-btn"
+            onclick="showPage('startPage')">
+
+            Kembali
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     REGISTRASI
+===================================================== -->
+
+<section
+    id="registerPage"
+    class="form-page hidden">
+
+    <div class="form-card">
+
+        <div class="form-title">
+
+            <h2>
+                Registrasi Pengguna
+            </h2>
+
+            <p>
+                Buat akun untuk menggunakan perpustakaan
+            </p>
+
+        </div>
+
+
+        <div
+            id="registerMessage"
+            class="message hidden">
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Nama Lengkap
+            </label>
+
+            <input
+                id="regName"
+                type="text"
+                placeholder="Masukkan nama lengkap">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                NIM
+            </label>
+
+            <input
+                id="regNim"
+                type="text"
+                placeholder="Masukkan NIM">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Jurusan
+            </label>
+
+            <input
+                id="regMajor"
+                type="text"
+                placeholder="Masukkan jurusan">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Fakultas
+            </label>
+
+            <input
+                id="regFaculty"
+                type="text"
+                placeholder="Masukkan fakultas">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <div class="password-wrap">
+                <input id="regPassword" type="password" placeholder="Buat password" oninput="checkRegisterPasswords()">
+                <button type="button" class="toggle-password" onclick="togglePassword('regPassword',this)">👁 Lihat</button>
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+            <label>Konfirmasi Password</label>
+            <div class="password-wrap">
+                <input id="regPasswordConfirm" type="password" placeholder="Ulangi password" oninput="checkRegisterPasswords()">
+                <button type="button" class="toggle-password" onclick="togglePassword('regPasswordConfirm',this)">👁 Lihat</button>
+            </div>
+            <div id="registerPasswordFeedback" class="field-feedback"></div>
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Nomor Telepon
+            </label>
+
+            <input
+                id="regPhone"
+                type="tel"
+                placeholder="08xxxxxxxxxx">
+
+        </div>
+
+
+        <button
+            class="main-btn"
+            onclick="register()">
+
+            DAFTAR
+
+        </button>
+
+
+        <button
+            class="back-btn"
+            onclick="showPage('startPage')">
+
+            Kembali
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     DASHBOARD USER
+===================================================== -->
+
+<section
+    id="userDashboard"
+    class="dashboard hidden">
+
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                📚 Perpustakaan Syariah dan Hukum
+            </h2>
+
+            <p>
+                Sistem Informasi Peminjaman Buku
+            </p>
+
+        </div>
+
+
+        <div class="top-right">
+
+            <span id="userTopName">
+                User
+            </span>
+
+            <button
+                class="logout"
+                onclick="logout()">
+
+                Keluar
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-body">
+
+
+        <!-- SIDEBAR USER -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                Menu User
+            </div>
+
+
+            <button
+                class="menu-item active"
+                onclick="openUserSection('userHome',this)">
+
+                🏠 Halaman Utama
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="openUserSection('userProfile',this)">
+
+                👤 Identitas Saya
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="openUserSection('userBooks',this)">
+
+                📚 Daftar Buku
+
+            </button>
+<button
+                class="menu-item"
+                onclick="openUserSection('userMessages',this)">
+
+                💬 Laporan / Chat Admin
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="openUserSection('userBorrow',this)">
+
+                📖 Peminjaman
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="logout()">
+
+                🚪 Keluar
+
+            </button>
+
+        </aside>
+
+
+        <main class="main-content">
+
+
+            <!-- HOME USER -->
+
+            <div
+                id="userHome"
+                class="content-section active">
+
+                <div class="page-title">
+
+                    <h2>
+                        Halaman Utama
+                    </h2>
+
+                    <p>
+                        Selamat datang di sistem perpustakaan.
+                    </p>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+
+                        <h3>
+                            Total Buku
+                        </h3>
+
+                        <strong id="userBookTotal">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>
+                            Peminjaman Disetujui
+                        </h3>
+
+                        <strong id="userApprovedTotal">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>
+                            Menunggu Konfirmasi
+                        </h3>
+
+                        <strong id="userWaitingTotal">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-grid">
+
+                    <div class="info-card">
+
+                        <h3>
+                            📚 Daftar Buku
+                        </h3>
+
+                        <p>
+                            Lihat koleksi buku yang tersedia
+                            di Perpustakaan Syariah dan Hukum.
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            🔎 Pencarian
+                        </h3>
+
+                        <p>
+                            Cari buku berdasarkan judul,
+                            penulis, atau kategori.
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            📖 Peminjaman
+                        </h3>
+
+                        <p>
+                            Lihat pengajuan dan status
+                            peminjaman buku Anda.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- LAPORAN / CHAT ADMIN -->
+            <div id="userMessages" class="content-section">
+                <div class="page-title">
+                    <h2>Laporan / Chat Admin</h2>
+                    <p>Kirim pertanyaan, kendala, atau laporan kepada admin perpustakaan. Balasan admin akan muncul di bagian riwayat pesan.</p>
+                </div>
+                <div class="panel">
+                    <div class="form-group">
+                        <label for="messageCategory">Jenis Pesan</label>
+                        <select id="messageCategory">
+                            <option value="Pertanyaan">Pertanyaan</option>
+                            <option value="Laporan Kendala">Laporan Kendala</option>
+                            <option value="Saran">Saran</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="messageSubject">Judul Pesan</label>
+                        <input id="messageSubject" type="text" placeholder="Contoh: Kendala peminjaman buku">
+                    </div>
+                    <div class="form-group">
+                        <label for="messageBody">Isi Pesan</label>
+                        <textarea id="messageBody" rows="5" placeholder="Tuliskan pertanyaan atau laporan Anda secara jelas..."></textarea>
+                    </div>
+                    <div id="userMessageFeedback" class="message hidden"></div>
+                    <button class="main-btn" type="button" onclick="sendMessageToAdmin()">📨 Kirim ke Admin</button>
+                </div>
+                <div class="panel" style="margin-top:20px">
+                    <h3>Riwayat Pesan</h3>
+                    <div id="userMessageHistory"><p class="empty">Belum ada pesan.</p></div>
+                </div>
+            </div>
+
+
+            <!-- PROFILE -->
+
+            <div
+                id="userProfile"
+                class="content-section">
+
+                <div class="page-title">
+
+                    <h2>
+                        Data Pengguna
+                    </h2>
+
+                    <p>
+                        Informasi akun pengguna.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="form-group">
+
+                        <label>
+                            Nama Lengkap
+                        </label>
+
+                        <input
+                            id="profileName"
+                            readonly>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            NIM
+                        </label>
+
+                        <input
+                            id="profileNim"
+                            readonly>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Jurusan
+                        </label>
+
+                        <input
+                            id="profileMajor"
+                            readonly>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Fakultas
+                        </label>
+
+                        <input
+                            id="profileFaculty"
+                            readonly>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Nomor Telepon
+                        </label>
+
+                        <input
+                            id="profilePhone"
+                            readonly>
+
+                    </div>
+
+                    <div id="profileMessage" class="message hidden"></div>
+
+                    <button id="editProfileBtn" class="main-btn" type="button" onclick="toggleProfileEdit()">✏️ Edit Informasi</button>
+                    <button id="saveProfileBtn" class="main-btn hidden" type="button" onclick="saveProfile()">💾 Simpan Perubahan</button>
+                    <button id="cancelProfileBtn" class="back-btn hidden" type="button" onclick="cancelProfileEdit()">Batal</button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DAFTAR BUKU -->
+
+            <div
+                id="userBooks"
+                class="content-section">
+
+                <div class="page-title">
+
+                    <h2>
+                        Daftar Buku
+                    </h2>
+
+                    <p>
+                        Pilih buku untuk mengajukan peminjaman.
+                    </p>
+
+                </div>
+
+
+                <input id="searchInput" class="search" type="text" placeholder="🔎 Cari judul, penulis, atau kategori buku..." oninput="renderUserBooks()">
+
+                <div
+                    id="userBookList"
+                    class="book-grid">
+                </div>
+
+            </div><!-- PEMINJAMAN USER -->
+
+            <div
+                id="userBorrow"
+                class="content-section">
+
+                <div class="page-title">
+
+                    <h2>
+                        Peminjaman
+                    </h2>
+
+                    <p>
+                        Status pengajuan peminjaman Anda.
+                    </p>
+
+                </div>
+
+
+                <div class="table-box">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    No
+                                </th>
+
+                                <th>
+                                    Buku
+                                </th>
+
+                                <th>
+                                    Tanggal
+                                </th>
+
+                                <th>
+                                    Batas Pengembalian
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="userBorrowTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+        </main>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     DASHBOARD ADMIN
+===================================================== -->
+
+<section
+    id="adminDashboard"
+    class="dashboard hidden">
+
+
+    <div class="topbar">
+
+        <div>
+
+            <h2>
+                📚 Perpustakaan Syariah dan Hukum
+            </h2>
+
+            <p>
+                Panel Administrator
+            </p>
+
+        </div>
+
+
+        <div class="top-right">
+
+            <span>
+                👨‍💼 Admin
+            </span>
+
+            <button
+                class="logout"
+                onclick="logout()">
+
+                Keluar
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-body">
+
+
+        <!-- SIDEBAR ADMIN -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                Menu Admin
+            </div>
+
+
+            <button
+                class="menu-item active"
+                onclick="openAdminSection('adminHome',this)">
+
+                🏠 Halaman Utama
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="openAdminSection('visitorData',this)">
+
+                👥 Daftar Pengunjung
+
+            </button>
+
+
+            <button class="menu-item" onclick="openAdminSection('userReports',this)">
+                📝 Laporan Perubahan Data
+            </button>
+
+            <button class="menu-item" onclick="openAdminSection('adminMessages',this)">
+                💬 Pesan dari Pengguna
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="openAdminSection('adminBorrow',this)">
+
+                📚 Daftar Peminjaman
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="openAdminSection('orders',this)">
+
+                📋 Pesanan Peminjaman
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="openAdminSection('conditions',this)">
+
+                📖 Info Kondisi Buku
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="openAdminSection('adminBooksList',this)">
+
+                📚 Daftar Buku
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="openAdminSection('rfid',this)">
+
+                📡 Pendaftaran KTM Mahasiswa
+
+            </button>
+
+
+            <button
+                class="menu-item"
+                onclick="logout()">
+
+                🚪 Keluar
+
+            </button>
+
+        </aside>
+
+
+        <main class="main-content">
+
+
+            <!-- HOME ADMIN -->
+
+            <div
+                id="adminHome"
+                class="content-section active">
+
+                <div class="page-title">
+
+                    <h2>
+                        Halaman Utama Admin
+                    </h2>
+
+                    <p>
+                        Ringkasan aktivitas perpustakaan.
+                    </p>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-card">
+
+                        <h3>
+                            Pengunjung
+                        </h3>
+
+                        <strong id="adminVisitors">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>
+                            Total Buku
+                        </h3>
+
+                        <strong id="adminBooks">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>
+                            Peminjaman Aktif
+                        </h3>
+
+                        <strong id="adminActiveBorrow">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>
+                            Pesanan Menunggu
+                        </h3>
+
+                        <strong id="adminWaiting">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DAFTAR PENGUNJUNG -->
+
+            <div
+                id="visitorData"
+                class="content-section">
+
+                <div class="page-title">
+
+                    <h2>
+                        Daftar Pengunjung
+                    </h2>
+
+                    <p>
+                        Data pengguna yang telah melakukan registrasi.
+                    </p>
+
+                </div>
+
+
+                <div class="table-box">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>No</th>
+
+                                <th>Nama</th>
+
+                                <th>NIM</th>
+
+                                <th>Jurusan</th>
+
+                                <th>Fakultas</th>
+
+                                <th>No. Telepon</th>
+                                <th>Password</th>
+                                <th>Aksi</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="visitorTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- LAPORAN PERUBAHAN DATA PENGGUNA -->
+            <div id="userReports" class="content-section">
+                <div class="page-title">
+                    <h2>Laporan Perubahan Data Pengguna</h2>
+                    <p>Permintaan perubahan NIM dari pengguna dapat ditinjau dan diproses oleh admin.</p>
+                </div>
+                <div class="table-box">
+                    <table>
+                        <thead><tr><th>No</th><th>Nama</th><th>NIM Saat Ini</th><th>NIM Diminta</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+                        <tbody id="userReportTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PESAN / LAPORAN DARI PENGGUNA -->
+            <div id="adminMessages" class="content-section">
+                <div class="page-title">
+                    <h2>Pesan dari Pengguna</h2>
+                    <p>Lihat pertanyaan, laporan kendala, dan saran yang dikirim pengguna, lalu berikan balasan.</p>
+                </div>
+                <div class="table-box">
+                    <table>
+                        <thead><tr><th>No</th><th>Pengguna</th><th>NIM</th><th>Jenis</th><th>Judul</th><th>Isi Pesan</th><th>Tanggal</th><th>Status</th><th>Balasan / Aksi</th></tr></thead>
+                        <tbody id="adminMessagesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- DAFTAR PEMINJAMAN -->
+
+            <div
+                id="adminBorrow"
+                class="content-section">
+
+                <div class="page-title">
+
+                    <h2>
+                        Daftar Peminjaman
+                    </h2>
+
+                    <p>
+                        Seluruh transaksi peminjaman.
+                    </p>
+
+                </div>
+
+
+                <div class="table-box">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>No</th>
+                                <th>Peminjam</th>
+                                <th>NIM</th>
+                                <th>Buku</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                                <th>Verifikasi KTM</th>
+                                <th>Aksi</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="adminBorrowTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PESANAN -->
+
+            <div
+                id="orders"
+                class="content-section">
+
+                <div class="page-title">
+
+                    <h2>
+                        Pesanan Peminjaman
+                    </h2>
+
+                    <p>
+                        Kelola permintaan peminjaman dari pengguna.
+                    </p>
+
+                </div>
+
+
+                <div class="table-box">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>No</th>
+
+                                <th>Peminjam</th>
+
+                                <th>NIM</th>
+
+                                <th>Buku</th>
+
+                                <th>Tanggal</th>
+
+                                <th>Status</th>
+
+                                <th>Aksi</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="orderTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- KONDISI BUKU -->
+
+            <div
+                id="conditions"
+                class="content-section">
+
+                <div class="page-title">
+
+                    <h2>
+                        Info Kondisi Buku
+                    </h2>
+
+                    <p>
+                        Kondisi dan ketersediaan buku.
+                    </p>
+
+                </div>
+
+
+                <div class="table-box">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>No</th>
+
+                                <th>Judul Buku</th>
+
+                                <th>Penulis</th>
+
+                                <th>Kategori</th>
+
+                                <th>Kondisi</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="conditionTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DAFTAR BUKU -->
+
+            <div
+                id="adminBooksList"
+                class="content-section">
+
+                <div class="page-title">
+                    <h2>Daftar Buku</h2>
+                    <p>Daftar buku dan jumlah koleksi yang tersedia.</p>
+                </div>
+
+                <div class="table-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Judul Buku</th>
+                                <th>Penulis</th>
+                                <th>Kategori</th>
+                                <th>Jumlah</th>
+                                <th>Tersedia</th>
+                                <th>Dipinjam</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminBookListTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+
+            <!-- PENDAFTARAN KTM DAN MONITOR RFID -->
+            <div id="rfid" class="content-section">
+                <div class="page-title">
+                    <h2>Pendaftaran KTM Mahasiswa</h2>
+                    <p>Isi identitas mahasiswa, klik mulai pendaftaran, lalu tap kartu pada reader RC522. UID akan dihubungkan ke data mahasiswa di MySQL.</p>
+                </div>
+
+                <div class="panel">
+                    <div id="rfidMessage" class="message hidden"></div>
+                    <div class="form-group">
+                        <label for="rfidStudentName">Nama Lengkap</label>
+                        <input id="rfidStudentName" type="text" placeholder="Nama mahasiswa">
+                    </div>
+                    <div class="form-group">
+                        <label for="rfidStudentNim">NIM</label>
+                        <input id="rfidStudentNim" type="text" placeholder="NIM mahasiswa">
+                    </div>
+                    <div class="form-group">
+                        <label for="rfidStudentMajor">Jurusan</label>
+                        <input id="rfidStudentMajor" type="text" placeholder="Contoh: Teknik Elektro">
+                    </div>
+                    <button class="main-btn" type="button" onclick="mulaiPendaftaranKTM()">MULAI PENDAFTARAN KTM</button>
+                    <button class="back-btn" type="button" onclick="batalkanPendaftaranKTM()">Batalkan pendaftaran yang menunggu</button>
+                    <p style="margin-top:12px;color:#66706c;font-size:13px;line-height:1.5">
+                        Setelah pendaftaran dimulai, tap kartu yang akan didaftarkan pada reader. Kartu yang belum terdaftar akan dipasangkan dengan nama, NIM, dan jurusan di atas. Satu proses pendaftaran aktif pada satu waktu.
+                    </p>
+                </div>
+
+                <div class="panel" style="margin-top:20px;max-width:none">
+                    <h3 style="color:#064e3b;margin-bottom:8px">Kartu KTM Terdaftar (MySQL)</h3>
+                    <p style="font-size:13px;color:#66706c;margin-bottom:14px">Daftar ini diambil dari database perpustakaan.</p>
+                    <div class="table-box" style="box-shadow:none">
+                        <table>
+                            <thead><tr><th>No</th><th>Nama</th><th>NIM</th><th>Jurusan</th><th>UID RFID</th><th>Tanggal Daftar</th></tr></thead>
+                            <tbody id="rfidTable"><tr><td colspan="6" class="empty">Memuat data kartu...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-top:20px;max-width:none">
+                    <h3 style="color:#064e3b;margin-bottom:8px">Aktivitas Tap RFID Terbaru</h3>
+                    <p style="font-size:13px;color:#66706c;margin-bottom:14px">Saat kartu ditap, hasil pengecekan dari server ditampilkan di sini. Jika NIM cocok dengan pesanan yang ada di browser ini, pesanan akan ditandai terverifikasi oleh KTM.</p>
+                    <div class="table-box" style="box-shadow:none">
+                        <table>
+                            <thead><tr><th>Waktu</th><th>UID</th><th>Nama</th><th>NIM</th><th>Status</th><th>Pesanan Website</th></tr></thead>
+                            <tbody id="rfidScanTable"><tr><td colspan="6" class="empty">Belum ada aktivitas tap.</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+        </main>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+/* =====================================================
+   KONFIGURASI ADMIN
+===================================================== */
+
+const ADMIN_USERNAME = "admin";
+
+const ADMIN_PASSWORD = "admin123";
+
+
+/* =====================================================
+   DATA BUKU AWAL
+===================================================== */
+
+const DEFAULT_BOOKS = [
+
+    {
+        id:1,
+        title:"Pengantar Hukum Islam",
+        author:"Ahmad Hanafi",
+        category:"Hukum Islam",
+        condition:"Baik",
+        rfid:"RFID-001"
+    },
+
+    {
+        id:2,
+        title:"Fiqh Muamalah",
+        author:"Hendi Suhendi",
+        category:"Syariah",
+        condition:"Baik",
+        rfid:"RFID-002"
+    },
+
+    {
+        id:3,
+        title:"Hukum Perdata Indonesia",
+        author:"Subekti",
+        category:"Hukum Perdata",
+        condition:"Baik",
+        rfid:"RFID-003"
+    },
+
+    {
+        id:4,
+        title:"Hukum Pidana Indonesia",
+        author:"Moeljatno",
+        category:"Hukum Pidana",
+        condition:"Cukup Baik",
+        rfid:"RFID-004"
+    },
+
+    {
+        id:5,
+        title:"Ushul Fiqh",
+        author:"Abdul Wahhab Khallaf",
+        category:"Syariah",
+        condition:"Baik",
+        rfid:"RFID-005"
+    },
+
+    {
+        id:6,
+        title:"Hukum Acara Perdata",
+        author:"M. Yahya Harahap",
+        category:"Hukum",
+        condition:"Cukup Baik",
+        rfid:"RFID-006"
+    }
+
+];
+
+
+/* =====================================================
+   LOCAL STORAGE
+===================================================== */
+
+function getBooks(){
+
+    let books =
+        JSON.parse(
+            localStorage.getItem("books")
+        );
+
+    if(!Array.isArray(books)){
+
+        books = DEFAULT_BOOKS;
+
+        localStorage.setItem(
+            "books",
+            JSON.stringify(books)
+        );
+
+    }
+
+    return books.filter(book =>
+        book &&
+        String(book.title ?? "").trim() &&
+        String(book.author ?? "").trim() &&
+        String(book.category ?? "").trim()
+    );
+}
+
+
+function getUsers(){
+    let users;
+    try { users = JSON.parse(localStorage.getItem("users") || "[]"); }
+    catch(error) { users = []; }
+    if(!Array.isArray(users)) return [];
+    // Akun lama mungkin belum mempunyai ID; buat ID stabil agar tombol Edit/Hapus berfungsi.
+    let changed = false;
+    users.forEach((user, index) => {
+        if(user && (user.id === undefined || user.id === null || user.id === "")) {
+            user.id = Date.now() + index;
+            changed = true;
+        }
+    });
+    if(changed) localStorage.setItem("users", JSON.stringify(users));
+    return users.filter(user => user && String(user.name ?? "").trim() && String(user.nim ?? "").trim());
+}
+
+
+function getOrders(){
+
+    const orders =
+        JSON.parse(
+            localStorage.getItem("orders")
+        );
+
+    return Array.isArray(orders)
+        ? orders.filter(order => order && String(order.bookTitle ?? "").trim() && String(order.userId ?? "").trim())
+        : [];
+
+}
+
+
+function getUserReports(){
+    try { const reports = JSON.parse(localStorage.getItem("userReports") || "[]"); return Array.isArray(reports) ? reports : []; }
+    catch(error) { return []; }
+}
+function saveUserReports(reports){ localStorage.setItem("userReports", JSON.stringify(reports)); }
+
+function getAdminMessages(){
+    try { const messages = JSON.parse(localStorage.getItem("adminMessages") || "[]"); return Array.isArray(messages) ? messages : []; }
+    catch(error) { return []; }
+}
+function saveAdminMessages(messages){ localStorage.setItem("adminMessages", JSON.stringify(messages)); }
+
+function saveUsers(users){
+
+    localStorage.setItem(
+        "users",
+        JSON.stringify(users)
+    );
+
+}
+
+
+function saveOrders(orders){
+
+    localStorage.setItem(
+        "orders",
+        JSON.stringify(orders)
+    );
+
+}
+
+
+function saveBooks(books){
+
+    localStorage.setItem(
+        "books",
+        JSON.stringify(books)
+    );
+
+}
+
+
+/* =====================================================
+   NAVIGASI
+===================================================== */
+
+function hideAllPages(){
+
+    document
+        .querySelectorAll(
+            "#startPage,#loginPage,#registerPage,#userDashboard,#adminDashboard"
+        )
+        .forEach(
+            page =>
+            page.classList.add("hidden")
+        );
+
+}
+
+
+function showPage(id){
+
+    hideAllPages();
+
+    document
+        .getElementById(id)
+        .classList.remove("hidden");
+
+}
+
+
+function showMessage(
+    id,
+    text,
+    type
+){
+
+    const element =
+        document.getElementById(id);
+
+    element.textContent = text;
+
+    element.className =
+        "message " + type;
+
+}
+
+
+/* =====================================================
+   REGISTRASI
+===================================================== */
+
+function togglePassword(inputId, button){
+    const input = document.getElementById(inputId);
+    if(!input) return;
+    input.type = input.type === "password" ? "text" : "password";
+    button.textContent = input.type === "password" ? "👁 Lihat" : "🙈 Sembunyikan";
+}
+function checkRegisterPasswords(){
+    const password = document.getElementById("regPassword").value;
+    const confirm = document.getElementById("regPasswordConfirm").value;
+    const feedback = document.getElementById("registerPasswordFeedback");
+    if(!confirm){feedback.textContent="";feedback.className="field-feedback";}
+    else if(password === confirm){feedback.textContent="✓ Password cocok.";feedback.className="field-feedback ok";}
+    else {feedback.textContent="✕ Password belum sama.";feedback.className="field-feedback bad";}
+}
+function checkLoginPassword(){
+    const identity = document.getElementById("loginIdentity").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+    const role = document.getElementById("loginRole").value;
+    const feedback = document.getElementById("loginPasswordFeedback");
+    if(!identity || !password){feedback.textContent="";feedback.className="field-feedback";return;}
+    const valid = role === "admin" ? identity === ADMIN_USERNAME && password === ADMIN_PASSWORD :
+        getUsers().some(user => String(user.nim || "").toLowerCase() === identity && user.password === password);
+    feedback.textContent = valid ? "✓ Password cocok." : "✕ NIM/username atau password belum cocok.";
+    feedback.className = "field-feedback " + (valid ? "ok" : "bad");
+}
+
+function register(){
+
+    const name =
+        document
+        .getElementById("regName")
+        .value
+        .trim();
+
+    const nim =
+        document
+        .getElementById("regNim")
+        .value
+        .trim();
+
+    const major =
+        document
+        .getElementById("regMajor")
+        .value
+        .trim();
+
+    const faculty =
+        document
+        .getElementById("regFaculty")
+        .value
+        .trim();
+
+    const password =
+        document
+        .getElementById("regPassword")
+        .value;
+
+    const passwordConfirm =
+        document.getElementById("regPasswordConfirm").value;
+
+    const phone =
+        document
+        .getElementById("regPhone")
+        .value
+        .trim();
+
+
+    if(
+        !name ||
+        !nim ||
+        !major ||
+        !faculty ||
+        !password ||
+        !passwordConfirm ||
+        !phone
+    ){
+
+        showMessage(
+            "registerMessage",
+            "Semua data harus diisi.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if(password !== passwordConfirm){
+        showMessage("registerMessage", "Konfirmasi password tidak sama.", "error");
+        checkRegisterPasswords();
+        return;
+    }
+
+    if(password.length < 6){
+
+        showMessage(
+            "registerMessage",
+            "Password minimal 6 karakter.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const users =
+        getUsers();
+
+
+    const alreadyExists =
+        users.some(
+            user =>
+            String(user.nim ?? "").toLowerCase()
+            ===
+            nim.toLowerCase()
+        );
+
+
+    if(alreadyExists){
+
+        showMessage(
+            "registerMessage",
+            "NIM sudah terdaftar. Silakan login.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const newUser = {
+
+        id:Date.now(),
+
+        name:name,
+
+        nim:nim,
+
+        major:major,
+
+        faculty:faculty,
+
+        password:password,
+
+        phone:phone
+
+    };
+
+
+    users.push(newUser);
+
+    saveUsers(users);
+
+
+    showMessage(
+        "registerMessage",
+        "Registrasi berhasil. Silakan login.",
+        "success"
+    );
+
+
+    setTimeout(
+
+        function(){
+
+            showPage("loginPage");
+
+            document
+            .getElementById(
+                "loginIdentity"
+            )
+            .value = nim;
+
+        },
+
+        1000
+
+    );
+
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+function login(){
+
+    const identity =
+        document
+        .getElementById("loginIdentity")
+        .value
+        .trim();
+
+    const password =
+        document
+        .getElementById("loginPassword")
+        .value;
+
+    const role =
+        document
+        .getElementById("loginRole")
+        .value;
+
+
+    if(
+        !identity ||
+        !password
+    ){
+
+        showMessage(
+            "loginMessage",
+            "NIM/Username dan password harus diisi.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    /* LOGIN ADMIN */
+
+    if(role === "admin"){
+
+        if(
+            identity === ADMIN_USERNAME &&
+            password === ADMIN_PASSWORD
+        ){
+
+            localStorage.setItem(
+                "session",
+                JSON.stringify({
+                    role:"admin"
+                })
+            );
+
+
+            showAdminDashboard();
+
+        }
+
+        else{
+
+            showMessage(
+                "loginMessage",
+                "Username atau password Admin salah.",
+                "error"
+            );
+
+        }
+
+        return;
+
+    }
+
+
+    /* LOGIN USER */
+
+    const users =
+        getUsers();
+
+
+    const user =
+        users.find(
+
+            u =>
+
+            String(u.nim ?? "").toLowerCase()
+            ===
+            identity.toLowerCase()
+
+            &&
+
+            u.password === password
+
+        );
+
+
+    if(!user){
+
+        showMessage(
+            "loginMessage",
+            "NIM atau password salah. Silakan periksa kembali.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+
+        "session",
+
+        JSON.stringify({
+
+            role:"user",
+
+            userId:user.id
+
+        })
+
+    );
+
+
+    showUserDashboard();
+
+}
+
+
+/* =====================================================
+   SESSION
+===================================================== */
+
+function getSession(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem("session")
+        );
+
+    }
+
+    catch(error){
+
+        return null;
+
+    }
+
+}
+
+
+function getCurrentUser(){
+
+    const session =
+        getSession();
+
+
+    if(
+        !session ||
+        session.role !== "user"
+    ){
+
+        return null;
+
+    }
+
+
+    return getUsers().find(
+
+        user =>
+        user.id === session.userId
+
+    );
+
+}
+
+
+function logout(){
+
+    localStorage.removeItem(
+        "session"
+    );
+
+    showPage(
+        "startPage"
+    );
+
+}
+
+
+/* =====================================================
+   DASHBOARD USER
+===================================================== */
+
+function showUserDashboard(){
+
+    const user =
+        getCurrentUser();
+
+
+    if(!user){
+
+        showPage("startPage");
+
+        return;
+
+    }
+
+
+    hideAllPages();
+
+
+    document
+    .getElementById(
+        "userDashboard"
+    )
+    .classList.remove("hidden");
+
+
+    document
+    .getElementById(
+        "userTopName"
+    )
+    .textContent =
+        user.name;
+
+
+    document
+    .getElementById(
+        "profileName"
+    )
+    .value =
+        user.name;
+
+
+    document
+    .getElementById(
+        "profileNim"
+    )
+    .value =
+        user.nim;
+
+
+    document
+    .getElementById(
+        "profileMajor"
+    )
+    .value =
+        user.major;
+
+
+    document
+    .getElementById(
+        "profileFaculty"
+    )
+    .value =
+        user.faculty;
+
+
+    document
+    .getElementById(
+        "profilePhone"
+    )
+    .value =
+        user.phone;
+
+
+    document
+    .getElementById(
+        "userBookTotal"
+    )
+    .textContent =
+        getBooks().length;
+
+
+    renderUserBooks();
+
+    renderSearch();
+
+    renderUserBorrow();
+
+}
+
+
+/* =====================================================
+   EDIT INFORMASI PROFIL USER
+===================================================== */
+
+let profileBackup = null;
+
+function toggleProfileEdit(){
+    const ids = ["profileName","profileNim","profileMajor","profileFaculty","profilePhone"];
+    profileBackup = {};
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        profileBackup[id] = el.value;
+        el.readOnly = false;
+    });
+    document.getElementById("editProfileBtn").classList.add("hidden");
+    document.getElementById("saveProfileBtn").classList.remove("hidden");
+    document.getElementById("cancelProfileBtn").classList.remove("hidden");
+    document.getElementById("profileName").focus();
+}
+
+function setProfileReadOnly(){
+    ["profileName","profileNim","profileMajor","profileFaculty","profilePhone"].forEach(id => {
+        document.getElementById(id).readOnly = true;
+    });
+    document.getElementById("editProfileBtn").classList.remove("hidden");
+    document.getElementById("saveProfileBtn").classList.add("hidden");
+    document.getElementById("cancelProfileBtn").classList.add("hidden");
+    profileBackup = null;
+}
+
+function cancelProfileEdit(){
+    if(profileBackup){
+        Object.entries(profileBackup).forEach(([id,value]) => document.getElementById(id).value = value);
+    }
+    setProfileReadOnly();
+}
+
+function saveProfile(){
+    const currentUser = getCurrentUser();
+    if(!currentUser) return;
+    const name = document.getElementById("profileName").value.trim();
+    const requestedNim = document.getElementById("profileNim").value.trim();
+    const major = document.getElementById("profileMajor").value.trim();
+    const faculty = document.getElementById("profileFaculty").value.trim();
+    const phone = document.getElementById("profilePhone").value.trim();
+    if(!name || !requestedNim || !major || !faculty || !phone){
+        showMessage("profileMessage", "Informasi tidak boleh ada yang kosong.", "error"); return;
+    }
+    const users = getUsers();
+    if(users.some(user => user.id !== currentUser.id && String(user.nim).toLowerCase() === requestedNim.toLowerCase())){
+        showMessage("profileMessage", "NIM tersebut sudah digunakan pengguna lain.", "error"); return;
+    }
+    const index = users.findIndex(user => user.id === currentUser.id);
+    if(index === -1) return;
+    const nimChanged = requestedNim !== currentUser.nim;
+    Object.assign(users[index], {name, major, faculty, phone});
+    saveUsers(users);
+    if(nimChanged){
+        const reports = getUserReports();
+        if(reports.some(r => r.userId === currentUser.id && r.status === "Menunggu")){
+            showMessage("profileMessage", "Permintaan perubahan NIM sebelumnya masih menunggu admin.", "error");
+            showUserDashboard(); return;
+        }
+        reports.push({id:Date.now(),userId:currentUser.id,name,oldNim:currentUser.nim,requestedNim,date:new Date().toLocaleString("id-ID"),status:"Menunggu"});
+        saveUserReports(reports);
+    }
+    const orders = getOrders();
+    orders.forEach(order => { if(order.userId === currentUser.id){ order.name = name; order.nim = currentUser.nim; } });
+    saveOrders(orders);
+    setProfileReadOnly();
+    showUserDashboard();
+    showMessage("profileMessage", nimChanged ? "Data lain tersimpan. Permintaan perubahan NIM telah dikirim ke admin." : "Informasi berhasil diperbarui.", "success");
+}
+
+
+function openUserSection(
+    id,
+    button
+){
+
+    document
+    .querySelectorAll(
+        "#userDashboard .content-section"
+    )
+    .forEach(
+        section =>
+        section.classList.remove("active")
+    );
+
+
+    document
+    .querySelectorAll(
+        "#userDashboard .menu-item"
+    )
+    .forEach(
+        item =>
+        item.classList.remove("active")
+    );
+
+
+    document
+    .getElementById(id)
+    .classList.add("active");
+
+
+    button.classList.add("active");
+
+
+    if(id === "userBorrow"){
+
+        renderUserBorrow();
+
+    }
+    if(id === "userMessages"){
+        renderUserMessages();
+    }
+
+}
+
+
+/* =====================================================
+   BOOK CARD
+===================================================== */
+
+function createBookCard(book){
+
+    const user =
+        getCurrentUser();
+
+    const orders =
+        getOrders();
+
+
+    const myOrder =
+        orders.find(
+
+            order =>
+
+            order.userId === user.id
+
+            &&
+
+            order.bookId === book.id
+
+            &&
+
+            (
+                order.status ===
+                "Menunggu Konfirmasi"
+
+                ||
+
+                order.status ===
+                "Disetujui"
+            )
+
+        );
+
+
+    const otherBorrower =
+        orders.some(
+
+            order =>
+
+            order.bookId === book.id
+
+            &&
+
+            order.status ===
+            "Disetujui"
+
+            &&
+
+            order.userId !== user.id
+
+        );
+
+
+    let disabled = false;
+
+    let buttonText =
+        "Ajukan Peminjaman";
+
+
+    if(myOrder){
+
+        disabled = true;
+
+        buttonText =
+            myOrder.status;
+
+    }
+
+
+    else if(otherBorrower){
+
+        disabled = true;
+
+        buttonText =
+            "Sedang Dipinjam";
+
+    }
+
+
+    return `
+
+        <div class="book-card">
+
+            <div class="book-cover">
+                📖
+            </div>
+
+            <h3>
+                ${escapeHTML(book.title)}
+            </h3>
+
+            <p>
+                <b>Penulis:</b>
+                ${escapeHTML(book.author)}
+            </p>
+
+            <p>
+                <b>Kategori:</b>
+                ${escapeHTML(book.category)}
+            </p>
+
+            <p>
+                <b>Kondisi:</b>
+                ${escapeHTML(book.condition)}
+            </p>
+
+            <button
+                ${disabled ? "disabled" : ""}
+                onclick="requestBorrow(${book.id})">
+
+                ${buttonText}
+
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   DAFTAR BUKU USER
+===================================================== */
+
+function renderUserBooks(){
+    const input = document.getElementById("searchInput");
+    const keyword = input ? input.value.trim().toLowerCase() : "";
+    const books = getBooks().filter(book =>
+        String(book.title ?? "").toLowerCase().includes(keyword) ||
+        String(book.author ?? "").toLowerCase().includes(keyword) ||
+        String(book.category ?? "").toLowerCase().includes(keyword)
+    );
+    const container = document.getElementById("userBookList");
+    container.innerHTML = books.length ? books.map(createBookCard).join("") : `<div class="empty">Buku tidak ditemukan.</div>`;
+}
+function renderSearch(){ renderUserBooks(); }
+
+
+function requestBorrow(
+    bookId
+){
+
+    const user =
+        getCurrentUser();
+
+
+    const books =
+        getBooks();
+
+
+    const book =
+        books.find(
+            b => b.id === bookId
+        );
+
+
+    if(!book){
+
+        alert(
+            "Buku tidak ditemukan."
+        );
+
+        return;
+
+    }
+
+
+    const orders =
+        getOrders();
+
+
+    const duplicate =
+        orders.some(
+
+            order =>
+
+            order.userId === user.id
+
+            &&
+
+            order.bookId === bookId
+
+            &&
+
+            (
+                order.status ===
+                "Menunggu Konfirmasi"
+
+                ||
+
+                order.status ===
+                "Disetujui"
+            )
+
+        );
+
+
+    if(duplicate){
+
+        alert(
+            "Anda sudah mengajukan buku ini."
+        );
+
+        return;
+
+    }
+
+
+    const occupied =
+        orders.some(
+
+            order =>
+
+            order.bookId === bookId
+
+            &&
+
+            order.status ===
+            "Disetujui"
+
+        );
+
+
+    if(occupied){
+
+        alert(
+            "Buku sedang dipinjam."
+        );
+
+        return;
+
+    }
+
+
+    orders.push({
+
+        id:Date.now(),
+
+        userId:user.id,
+
+        name:user.name,
+
+        nim:user.nim,
+
+        bookId:book.id,
+
+        bookTitle:book.title,
+
+        date:
+            new Date()
+            .toLocaleDateString(
+                "id-ID"
+            ),
+
+        dueDate:"",
+
+        status:
+            "Menunggu Konfirmasi"
+
+    });
+
+
+    saveOrders(orders);
+
+
+    alert(
+        "Pengajuan peminjaman berhasil dikirim."
+    );
+
+
+    renderUserBooks();
+
+    renderSearch();
+
+    renderUserBorrow();
+
+}
+
+
+/* =====================================================
+   PEMINJAMAN USER
+===================================================== */
+
+function renderUserBorrow(){
+
+    const user =
+        getCurrentUser();
+
+
+    if(!user)
+        return;
+
+
+    const orders =
+        getOrders()
+        .filter(
+            order =>
+            order.userId === user.id
+        );
+
+
+    const table =
+        document
+        .getElementById(
+            "userBorrowTable"
+        );
+
+
+    if(!orders.length){
+
+        table.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="5"
+                    class="empty">
+
+                    Belum ada peminjaman.
+
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+    else{
+
+        table.innerHTML =
+
+            orders
+            .map(
+
+                (order,index) => `
+
+                <tr>
+
+                    <td>
+                        ${index+1}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(
+                            order.bookTitle
+                        )}
+                    </td>
+
+                    <td>
+                        ${order.date}
+                    </td>
+
+                    <td>
+                        ${order.dueDate || "-"}
+                    </td>
+
+                    <td>
+                        ${statusBadge(
+                            order.status
+                        )}
+                    </td>
+
+                </tr>
+
+                `
+
+            )
+            .join("");
+
+    }
+
+
+    const approved =
+        orders.filter(
+            o =>
+            o.status ===
+            "Disetujui"
+        ).length;
+
+
+    const waiting =
+        orders.filter(
+            o =>
+            o.status ===
+            "Menunggu Konfirmasi"
+        ).length;
+
+
+    document
+    .getElementById(
+        "userApprovedTotal"
+    )
+    .textContent =
+        approved;
+
+
+    document
+    .getElementById(
+        "userWaitingTotal"
+    )
+    .textContent =
+        waiting;
+
+}
+
+
+/* =====================================================
+   DASHBOARD ADMIN
+===================================================== */
+
+function showAdminDashboard(){
+
+    hideAllPages();
+
+
+    document
+    .getElementById(
+        "adminDashboard"
+    )
+    .classList.remove("hidden");
+
+
+    renderAdmin();
+
+}
+
+
+/* =====================================================
+   MENU ADMIN
+===================================================== */
+
+function openAdminSection(
+    id,
+    button
+){
+
+    document
+    .querySelectorAll(
+        "#adminDashboard .content-section"
+    )
+    .forEach(
+        section =>
+        section.classList.remove("active")
+    );
+
+
+    document
+    .querySelectorAll(
+        "#adminDashboard .menu-item"
+    )
+    .forEach(
+        item =>
+        item.classList.remove("active")
+    );
+
+
+    document
+    .getElementById(id)
+    .classList.add("active");
+
+
+    button.classList.add("active");
+
+
+    renderAdmin();
+
+}
+
+
+/* =====================================================
+   ADMIN RENDER
+===================================================== */
+
+function renderAdmin(){
+
+    const users =
+        getUsers();
+
+    const books =
+        getBooks();
+
+    const orders =
+        getOrders();
+
+
+    document
+    .getElementById(
+        "adminVisitors"
+    )
+    .textContent =
+        users.length;
+
+
+    document
+    .getElementById(
+        "adminBooks"
+    )
+    .textContent =
+        books.length;
+
+
+    document
+    .getElementById(
+        "adminActiveBorrow"
+    )
+    .textContent =
+
+        orders.filter(
+            o =>
+            o.status ===
+            "Disetujui"
+        ).length;
+
+
+    document
+    .getElementById(
+        "adminWaiting"
+    )
+    .textContent =
+
+        orders.filter(
+            o =>
+            o.status ===
+            "Menunggu Konfirmasi"
+        ).length;
+
+
+    /* PENGUNJUNG */
+    const visitorTable = document.getElementById("visitorTable");
+    visitorTable.innerHTML = users.length ? users.map((user,index) => `
+        <tr>
+            <td>${index+1}</td><td>${escapeHTML(user.name)}</td><td>${escapeHTML(user.nim)}</td>
+            <td>${escapeHTML(user.major)}</td><td>${escapeHTML(user.faculty)}</td><td>${escapeHTML(user.phone)}</td>
+            <td>${escapeHTML(user.password || "")}</td>
+            <td style="white-space:nowrap"><button class="action edit" onclick="editVisitor(${Number(user.id)})">Edit Data</button> <button class="action delete" style="background:#fee2e2;color:#b91c1c;border:0;border-radius:6px;padding:8px 10px;cursor:pointer" onclick="deleteVisitor(${Number(user.id)})">Hapus</button></td>
+        </tr>`).join("") : `<tr><td colspan="8" class="empty">Belum ada pengunjung.</td></tr>`;
+    renderUserReports();
+    renderAdminMessages();
+
+        /* PEMINJAMAN */
+
+    document
+    .getElementById(
+        "adminBorrowTable"
+    )
+    .innerHTML =
+
+        orders.length
+
+        ?
+
+        orders
+        .map(
+
+            (order,index) => `
+
+            <tr>
+
+                <td>
+                    ${index+1}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.name)}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.nim)}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.bookTitle)}
+                </td>
+
+                <td>
+                    ${order.date}
+                </td>
+
+                <td>
+                    ${statusBadge(
+                        order.status
+                    )}
+                </td>
+
+                <td>
+                    ${order.rfidVerified ? '<span class="status">KTM Terverifikasi</span>' : '<span class="status wait">Belum Ditap</span>'}
+                </td>
+
+                <td>
+                    <button
+                        class="action reject"
+                        onclick="deleteOrder(${order.id})">
+                        Hapus
+                    </button>
+                </td>
+
+            </tr>
+
+            `
+
+        )
+        .join("")
+
+        :
+
+        `
+
+        <tr>
+
+            <td
+                colspan="8"
+                class="empty">
+
+                Belum ada transaksi.
+
+            </td>
+
+        </tr>
+
+        `;
+
+
+    /* PESANAN */
+
+    const waitingOrders =
+        orders.filter(
+
+            order =>
+            order.status ===
+            "Menunggu Konfirmasi"
+
+        );
+
+
+    document
+    .getElementById(
+        "orderTable"
+    )
+    .innerHTML =
+
+        waitingOrders.length
+
+        ?
+
+        waitingOrders
+        .map(
+
+            (order,index) => `
+
+            <tr>
+
+                <td>
+                    ${index+1}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.name)}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.nim)}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.bookTitle)}
+                </td>
+
+                <td>
+                    ${order.date}
+                </td>
+
+                <td>
+                    ${statusBadge(
+                        order.status
+                    )}
+                </td>
+
+                <td>
+
+                    <button
+                        class="action approve"
+                        onclick="approveOrder(${order.id})">
+
+                        Setujui
+
+                    </button>
+
+
+                    <button
+                        class="action reject"
+                        onclick="rejectOrder(${order.id})">
+
+                        Tolak
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+            `
+
+        )
+        .join("")
+
+        :
+
+        `
+
+        <tr>
+
+            <td
+                colspan="7"
+                class="empty">
+
+                Tidak ada pesanan.
+
+            </td>
+
+        </tr>
+
+        `;
+
+
+    /* KONDISI */
+
+    document
+    .getElementById(
+        "conditionTable"
+    )
+    .innerHTML =
+
+        books
+        .map(
+
+            (book,index) => {
+
+                const borrowed =
+                    orders.some(
+
+                        order =>
+
+                        order.bookId ===
+                        book.id
+
+                        &&
+
+                        order.status ===
+                        "Disetujui"
+
+                    );
+
+
+                return `
+
+                <tr>
+
+                    <td>
+                        ${index+1}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(
+                            book.title
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(
+                            book.author
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(
+                            book.category
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(
+                            book.condition
+                        )}
+                    </td>
+
+                    <td>
+
+                        ${
+                            borrowed
+                            ?
+                            "Sedang Dipinjam"
+                            :
+                            "Tersedia"
+                        }
+
+                    </td>
+
+                </tr>
+
+                `;
+
+            }
+
+        )
+        .join("");
+
+
+    renderRFIDTable();
+    renderAdminBookList();
+    renderRFIDScanTable();
+
+}
+
+
+/* =====================================================
+   HAPUS DATA PEMINJAMAN
+===================================================== */
+
+function deleteOrder(id){
+
+    const orders = getOrders();
+    const order = orders.find(order => order.id === id);
+
+    if(!order) return;
+
+    if(!confirm(`Hapus data peminjaman ${order.bookTitle} milik ${order.name}?`))
+        return;
+
+    saveOrders(orders.filter(order => order.id !== id));
+
+    alert("Data peminjaman berhasil dihapus.");
+    renderAdmin();
+
+}
+
+
+/* =====================================================
+   SETUJUI PEMINJAMAN
+===================================================== */
+
+function approveOrder(
+    id
+){
+
+    const orders =
+        getOrders();
+
+
+    const index =
+        orders.findIndex(
+            order =>
+            order.id === id
+        );
+
+
+    if(index === -1)
+        return;
+
+
+    const order =
+        orders[index];
+
+
+    const alreadyBorrowed =
+        orders.some(
+
+            other =>
+
+            other.id !== id
+
+            &&
+
+            other.bookId ===
+            order.bookId
+
+            &&
+
+            other.status ===
+            "Disetujui"
+
+        );
+
+
+    if(alreadyBorrowed){
+
+        orders[index].status =
+            "Ditolak";
+
+
+        saveOrders(orders);
+
+
+        alert(
+            "Buku sudah dipinjam pengguna lain."
+        );
+
+
+        renderAdmin();
+
+        return;
+
+    }
+
+
+    const dueDate =
+        new Date();
+
+
+    dueDate.setDate(
+        dueDate.getDate() + 7
+    );
+
+
+    orders[index].status =
+        "Disetujui";
+
+
+    orders[index].dueDate =
+
+        dueDate
+        .toLocaleDateString(
+            "id-ID"
+        );
+
+
+    saveOrders(orders);
+
+
+    alert(
+        "Peminjaman berhasil disetujui."
+    );
+
+
+    renderAdmin();
+
+}
+
+
+/* =====================================================
+   TOLAK PEMINJAMAN
+===================================================== */
+
+function rejectOrder(
+    id
+){
+
+    const orders =
+        getOrders();
+
+
+    const index =
+        orders.findIndex(
+            order =>
+            order.id === id
+        );
+
+
+    if(index === -1)
+        return;
+
+
+    orders[index].status =
+        "Ditolak";
+
+
+    saveOrders(orders);
+
+
+    alert(
+        "Pesanan peminjaman ditolak."
+    );
+
+
+    renderAdmin();
+
+}
+
+
+/* =====================================================
+   RFID BUKU BARU
+===================================================== */
+
+function addRFIDBook(){
+
+    const rfid =
+        document
+        .getElementById(
+            "rfidId"
+        )
+        .value
+        .trim();
+
+
+    const title =
+        document
+        .getElementById(
+            "rfidTitle"
+        )
+        .value
+        .trim();
+
+
+    const author =
+        document
+        .getElementById(
+            "rfidAuthor"
+        )
+        .value
+        .trim();
+
+
+    const category =
+        document
+        .getElementById(
+            "rfidCategory"
+        )
+        .value
+        .trim();
+
+
+    const condition =
+        document
+        .getElementById(
+            "rfidCondition"
+        )
+        .value;
+
+
+    if(
+        !rfid ||
+        !title ||
+        !author ||
+        !category
+    ){
+
+        showMessage(
+            "rfidMessage",
+            "Semua data harus diisi.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    const books =
+        getBooks();
+
+
+    const exists =
+        books.some(
+
+            book =>
+            book.rfid.toLowerCase()
+            ===
+            rfid.toLowerCase()
+
+        );
+
+
+    if(exists){
+
+        showMessage(
+            "rfidMessage",
+            "ID RFID sudah digunakan.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    books.push({
+
+        id:Date.now(),
+
+        rfid:rfid,
+
+        title:title,
+
+        author:author,
+
+        category:category,
+
+        condition:condition
+
+    });
+
+
+    saveBooks(books);
+
+
+    document
+    .getElementById(
+        "rfidId"
+    )
+    .value = "";
+
+
+    document
+    .getElementById(
+        "rfidTitle"
+    )
+    .value = "";
+
+
+    document
+    .getElementById(
+        "rfidAuthor"
+    )
+    .value = "";
+
+
+    document
+    .getElementById(
+        "rfidCategory"
+    )
+    .value = "";
+
+
+    showMessage(
+        "rfidMessage",
+        "Buku dan RFID berhasil didaftarkan.",
+        "success"
+    );
+
+
+    renderRFIDTable();
+
+    renderAdmin();
+
+}
+
+
+/* =====================================================
+   DAFTAR BUKU ADMIN + JUMLAH
+===================================================== */
+
+function editVisitor(userId){
+    const users = getUsers();
+    const user = users.find(item => String(item.id) === String(userId));
+    if(!user){ alert("Data pengguna tidak ditemukan. Muat ulang halaman lalu coba lagi."); return; }
+    // Form edit menggunakan prompt supaya tetap kompatibel dengan file HTML lokal.
+    const name = prompt("Edit nama lengkap:", user.name ?? ""); if(name === null) return;
+    const nim = prompt("Edit NIM:", user.nim ?? ""); if(nim === null) return;
+    const major = prompt("Edit jurusan:", user.major ?? ""); if(major === null) return;
+    const faculty = prompt("Edit fakultas:", user.faculty ?? ""); if(faculty === null) return;
+    const phone = prompt("Edit nomor telepon:", user.phone ?? ""); if(phone === null) return;
+    const password = prompt("Edit password pengguna:", user.password ?? ""); if(password === null) return;
+    if(!name.trim() || !nim.trim() || !major.trim() || !faculty.trim() || !phone.trim() || !password.trim()){
+        alert("Semua data wajib diisi. Perubahan tidak disimpan."); return;
+    }
+    if(users.some(item => String(item.id) !== String(user.id) && String(item.nim).trim().toLowerCase() === nim.trim().toLowerCase())){
+        alert("NIM sudah digunakan akun lain."); return;
+    }
+    const oldNim = user.nim;
+    Object.assign(user,{name:name.trim(),nim:nim.trim(),major:major.trim(),faculty:faculty.trim(),phone:phone.trim(),password:password.trim()});
+    localStorage.setItem("users", JSON.stringify(users));
+    const orders = getOrders();
+    orders.forEach(order => { if(String(order.userId) === String(user.id) || (order.nim && String(order.nim) === String(oldNim))){ order.userId = user.id; order.name=user.name; order.nim=user.nim; } });
+    saveOrders(orders);
+    renderAdmin();
+    alert("Data pengguna berhasil diperbarui.");
+}
+
+function deleteVisitor(userId){
+    const users = getUsers();
+    const user = users.find(item => String(item.id) === String(userId));
+    if(!user){ alert("Data pengguna tidak ditemukan."); return; }
+
+    // Verifikasi langkah pertama: admin harus menyatakan persetujuan secara eksplisit.
+    const confirmed = confirm(`VERIFIKASI 1/2\nAnda akan menghapus akun berikut:\nNama: ${user.name}\nNIM: ${user.nim}\n\nData akun dan riwayat terkait dapat terhapus. Lanjutkan?`);
+    if(!confirmed) return;
+
+    // Verifikasi langkah kedua: minta kredensial akun admin sebelum menghapus.
+    const adminUsername = prompt("VERIFIKASI 2/2\nMasukkan username admin untuk mengonfirmasi penghapusan:");
+    if(adminUsername === null) return;
+    const adminPassword = prompt("Masukkan password admin:");
+    if(adminPassword === null) return;
+    if(adminUsername.trim() !== ADMIN_USERNAME || adminPassword !== ADMIN_PASSWORD){
+        alert("Verifikasi gagal. Username atau password admin salah. Data pengguna tidak dihapus.");
+        return;
+    }
+    const finalText = prompt(`Ketik HAPUS untuk menghapus akun ${user.name} (NIM ${user.nim}):`);
+    if(finalText !== "HAPUS"){
+        alert("Konfirmasi akhir tidak cocok. Penghapusan dibatalkan.");
+        return;
+    }
+
+    localStorage.setItem("users", JSON.stringify(users.filter(item => String(item.id) !== String(user.id))));
+    // Hapus juga data peminjaman dan pesan yang terhubung ke akun ini.
+    saveOrders(getOrders().filter(order => String(order.userId) !== String(user.id) && String(order.nim || "") !== String(user.nim)));
+    saveAdminMessages(getAdminMessages().filter(message => String(message.userId) !== String(user.id)));
+    saveUserReports(getUserReports().filter(report => String(report.userId) !== String(user.id)));
+    renderAdmin();
+    alert("Akun pengguna berhasil dihapus setelah dua tahap verifikasi.");
+}
+
+function sendMessageToAdmin(){
+    const user = getCurrentUser();
+    if(!user){ alert("Silakan login terlebih dahulu."); return; }
+    const category = document.getElementById("messageCategory").value;
+    const subject = document.getElementById("messageSubject").value.trim();
+    const body = document.getElementById("messageBody").value.trim();
+    const feedback = document.getElementById("userMessageFeedback");
+    if(!subject || !body){
+        feedback.textContent = "Judul dan isi pesan harus diisi terlebih dahulu.";
+        feedback.className = "message error";
+        return;
+    }
+    const messages = getAdminMessages();
+    messages.unshift({
+        id: Date.now(), userId: user.id, name: user.name || "", nim: user.nim || "",
+        category, subject, body, date: new Date().toLocaleString("id-ID"),
+        status: "Belum Dibalas", reply: "", replyDate: ""
+    });
+    saveAdminMessages(messages);
+    document.getElementById("messageSubject").value = "";
+    document.getElementById("messageBody").value = "";
+    feedback.textContent = "Pesan berhasil dikirim ke admin.";
+    feedback.className = "message success";
+    renderUserMessages();
+}
+
+function renderUserMessages(){
+    const target = document.getElementById("userMessageHistory");
+    if(!target) return;
+    const user = getCurrentUser();
+    if(!user){ target.innerHTML = "<p class=\"empty\">Silakan login untuk melihat riwayat pesan.</p>"; return; }
+    const messages = getAdminMessages().filter(item => item.userId === user.id);
+    target.innerHTML = messages.length ? messages.map(item => `
+        <div class="info-card" style="margin-bottom:14px">
+            <h3>${escapeHTML(item.subject)} <span class="status ${item.status === "Dibalas" ? "" : "wait"}">${escapeHTML(item.status)}</span></h3>
+            <p><strong>${escapeHTML(item.category)}</strong> · ${escapeHTML(item.date)}</p>
+            <p>${escapeHTML(item.body).replace(/\n/g,"<br>")}</p>
+            ${item.reply ? `<div style="margin-top:12px;padding:12px;border-left:4px solid #64748b;background:#f1f5f9"><strong>Balasan Admin (${escapeHTML(item.replyDate || "")})</strong><p>${escapeHTML(item.reply).replace(/\n/g,"<br>")}</p></div>` : `<p><em>Menunggu balasan admin.</em></p>`}
+        </div>`).join("") : `<p class="empty">Anda belum mengirim pesan kepada admin.</p>`;
+}
+
+function renderAdminMessages(){
+    const table = document.getElementById("adminMessagesTable");
+    if(!table) return;
+    const messages = getAdminMessages();
+    table.innerHTML = messages.length ? messages.map((item,index) => `
+        <tr>
+            <td>${index+1}</td><td>${escapeHTML(item.name)}</td><td>${escapeHTML(item.nim)}</td>
+            <td>${escapeHTML(item.category)}</td><td>${escapeHTML(item.subject)}</td>
+            <td>${escapeHTML(item.body).replace(/\n/g,"<br>")}</td><td>${escapeHTML(item.date)}</td>
+            <td>${escapeHTML(item.status)}</td>
+            <td>${item.reply ? `<div><strong>Balasan:</strong> ${escapeHTML(item.reply).replace(/\n/g,"<br>")}<br><small>${escapeHTML(item.replyDate || "")}</small></div>` : `<em>Belum dibalas</em>`}<br><button class="action approve" onclick="replyToUserMessage(${Number(item.id)})">${item.reply ? "Ubah Balasan" : "Balas Pesan"}</button><button class="action reject" onclick="deleteUserMessage(${Number(item.id)})">Hapus</button></td>
+        </tr>`).join("") : `<tr><td colspan="9" class="empty">Belum ada pesan dari pengguna.</td></tr>`;
+}
+
+function replyToUserMessage(messageId){
+    const messages = getAdminMessages();
+    const item = messages.find(message => Number(message.id) === Number(messageId));
+    if(!item) return;
+    const reply = prompt("Tulis balasan untuk " + (item.name || "pengguna") + ":", item.reply || "");
+    if(reply === null) return;
+    if(!reply.trim()){ alert("Balasan tidak boleh kosong."); return; }
+    item.reply = reply.trim(); item.replyDate = new Date().toLocaleString("id-ID"); item.status = "Dibalas";
+    saveAdminMessages(messages); renderAdminMessages();
+    alert("Balasan berhasil dikirim kepada pengguna.");
+}
+
+function deleteUserMessage(messageId){
+    if(!confirm("Hapus pesan ini?")) return;
+    saveAdminMessages(getAdminMessages().filter(item => Number(item.id) !== Number(messageId)));
+    renderAdminMessages();
+}
+
+function renderUserReports(){
+    const table = document.getElementById("userReportTable");
+    if(!table) return;
+    const reports = getUserReports();
+    table.innerHTML = reports.length ? reports.map((r,i) => `
+        <tr><td>${i+1}</td><td>${escapeHTML(r.name)}</td><td>${escapeHTML(r.oldNim)}</td>
+        <td>${escapeHTML(r.requestedNim)}</td><td>${escapeHTML(r.date)}</td>
+        <td><span class="status ${r.status === "Menunggu" ? "wait" : r.status === "Ditolak" ? "reject" : ""}">${escapeHTML(r.status)}</span></td>
+        <td>${r.status === "Menunggu" ? `<button class="action approve" onclick="processNimRequest(${Number(r.id)},true)">Setujui</button><button class="action reject" onclick="processNimRequest(${Number(r.id)},false)">Tolak</button>` : escapeHTML(r.processedAt || "-")}</td></tr>
+    `).join("") : `<tr><td colspan="7" class="empty">Belum ada laporan perubahan data.</td></tr>`;
+}
+
+function processNimRequest(reportId, approve){
+    const reports = getUserReports();
+    const report = reports.find(item => Number(item.id) === Number(reportId));
+    if(!report || report.status !== "Menunggu") return;
+    if(approve){
+        const users = getUsers();
+        const user = users.find(item => item.id === report.userId);
+        if(!user){alert("Akun pengguna tidak ditemukan.");return;}
+        if(users.some(item => item.id !== user.id && String(item.nim).toLowerCase() === String(report.requestedNim).toLowerCase())){
+            alert("NIM tersebut sudah digunakan akun lain.");return;
+        }
+        user.nim = report.requestedNim; saveUsers(users);
+        const orders = getOrders(); orders.forEach(order => {if(order.userId === user.id) order.nim = user.nim;}); saveOrders(orders);
+        report.status = "Disetujui";
+    } else { report.status = "Ditolak"; }
+    report.processedAt = new Date().toLocaleString("id-ID");
+    saveUserReports(reports); renderAdmin();
+    alert(approve ? "Perubahan NIM disetujui." : "Permintaan perubahan NIM ditolak.");
+}
+
+function renderAdminBookList(){
+
+    const books = getBooks();
+    const orders = getOrders();
+    const table = document.getElementById("adminBookListTable");
+
+    if(!table) return;
+
+    const grouped = {};
+
+    books.forEach(book => {
+        const key = `${book.title}|||${book.author}|||${book.category}`;
+        if(!grouped[key]){
+            grouped[key] = {
+                title: book.title,
+                author: book.author,
+                category: book.category,
+                ids: []
+            };
+        }
+        grouped[key].ids.push(book.id);
+    });
+
+    const list = Object.values(grouped);
+
+    if(!list.length){
+        table.innerHTML = `<tr><td colspan="7" class="empty">Belum ada buku.</td></tr>`;
+        return;
+    }
+
+    table.innerHTML = list.map((book,index) => {
+        const total = book.ids.length;
+        const borrowed = orders.filter(order =>
+            book.ids.includes(order.bookId) && order.status === "Disetujui"
+        ).length;
+        const available = Math.max(total - borrowed, 0);
+
+        return `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHTML(book.title)}</td>
+                <td>${escapeHTML(book.author)}</td>
+                <td>${escapeHTML(book.category)}</td>
+                <td>${total}</td>
+                <td>${available}</td>
+                <td>${borrowed}</td>
+            </tr>`;
+    }).join("");
+
+}
+
+
+/* =====================================================
+   TABEL RFID
+===================================================== */
+
+// =====================================================
+// INTEGRASI RFID DENGAN API PHP + MYSQL
+// Website harus dibuka melalui http://localhost/perpustakaan/
+// =====================================================
+let rfidScanCursor = 0;
+let rfidPollingInitialized = false;
+let rfidScanHistory = [];
+let rfidPollBusy = false;
+
+function isWebsiteServedByHttp() {
+    return window.location.protocol === "http:" || window.location.protocol === "https:";
+}
+
+function showRFIDMessage(text, type = "success") {
+    const el = document.getElementById("rfidMessage");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "message " + type;
+}
+
+async function mulaiPendaftaranKTM() {
+    const nama = document.getElementById("rfidStudentName").value.trim();
+    const nim = document.getElementById("rfidStudentNim").value.trim();
+    const jurusan = document.getElementById("rfidStudentMajor").value.trim();
+
+    if (!nama || !nim || !jurusan) {
+        showRFIDMessage("Nama, NIM, dan jurusan wajib diisi.", "error");
+        return;
+    }
+    if (!isWebsiteServedByHttp() || window.location.protocol === "file:") {
+        showRFIDMessage("Buka website melalui XAMPP: http://localhost/perpustakaan/ agar API dapat diakses.", "error");
+        return;
+    }
+
+    try {
+        const response = await fetch("./api/start-card-registration.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nama, nim, jurusan }),
+            cache: "no-store"
+        });
+        const data = await response.json();
+        if (!response.ok || data.status !== "pending") {
+            showRFIDMessage(data.message || "Pendaftaran kartu gagal dimulai.", "error");
+            return;
+        }
+        showRFIDMessage("Pendaftaran disiapkan untuk " + nama + ". Sekarang tap kartu pada reader RFID.", "success");
+        loadRFIDStudents();
+    } catch (error) {
+        showRFIDMessage("API tidak dapat diakses. Pastikan Apache/MySQL aktif dan website dibuka melalui XAMPP.", "error");
+        console.error("Mulai pendaftaran KTM gagal:", error);
+    }
+}
+
+async function batalkanPendaftaranKTM() {
+    try {
+        const response = await fetch("./api/cancel-card-registration.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cancel: true }),
+            cache: "no-store"
+        });
+        const data = await response.json();
+        showRFIDMessage(data.message || "Permintaan pembatalan selesai.", data.status === "ok" ? "success" : "error");
+    } catch (error) {
+        showRFIDMessage("Tidak dapat terhubung ke API pembatalan.", "error");
+    }
+}
+
+async function renderRFIDTable() {
+    const table = document.getElementById("rfidTable");
+    if (!table) return;
+    if (window.location.protocol === "file:") {
+        table.innerHTML = '<tr><td colspan="6" class="empty">Buka website melalui XAMPP agar data MySQL dapat dimuat.</td></tr>';
+        return;
+    }
+    try {
+        const response = await fetch("./api/students.php", { cache: "no-store" });
+        const data = await response.json();
+        if (!response.ok || data.status !== "ok") throw new Error(data.message || "Gagal memuat mahasiswa");
+        const students = Array.isArray(data.students) ? data.students : [];
+        table.innerHTML = students.length ? students.map((student, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHTML(student.nama)}</td>
+                <td>${escapeHTML(student.nim)}</td>
+                <td>${escapeHTML(student.jurusan)}</td>
+                <td>${escapeHTML(student.rfid_uid)}</td>
+                <td>${escapeHTML(student.created_at || "-")}</td>
+            </tr>`).join("") : '<tr><td colspan="6" class="empty">Belum ada kartu KTM terdaftar.</td></tr>';
+    } catch (error) {
+        table.innerHTML = '<tr><td colspan="6" class="empty">Gagal memuat data MySQL. Periksa API dan koneksi database.</td></tr>';
+        console.error("Memuat daftar KTM gagal:", error);
+    }
+}
+
+function tandaiPesananDariRFID(event) {
+    if (event.status !== "registered" || !event.nim || event.event_type === "registration") return "Tidak ada pesanan baru";
+    const orders = getOrders();
+    const candidates = orders.filter(order =>
+        String(order.nim || "").trim() === String(event.nim).trim() &&
+        ["Menunggu Konfirmasi", "Disetujui"].includes(order.status)
+    ).sort((a, b) => Number(b.id) - Number(a.id));
+
+    if (!candidates.length) return "Tidak ada pesanan aktif";
+    const order = candidates[0];
+    order.rfidVerified = true;
+    order.rfidVerifiedAt = event.scanned_at || new Date().toLocaleString("id-ID");
+    order.rfidVerifiedUid = event.rfid_uid || "";
+    saveOrders(orders);
+    renderAdmin();
+    return "Cocok: " + (order.bookTitle || "pesanan") + " (" + (order.status || "") + ")";
+}
+
+function renderRFIDScanTable() {
+    const table = document.getElementById("rfidScanTable");
+    if (!table) return;
+    table.innerHTML = rfidScanHistory.length ? rfidScanHistory.map(event => {
+        const registered = event.status === "registered";
+        const statusLabel = event.event_type === "registration" ? "KTM baru didaftarkan" : (registered ? "Terdaftar" : "Ditolak / belum terdaftar");
+        return `<tr>
+          <td>${escapeHTML(event.scanned_at || "-")}</td>
+          <td>${escapeHTML(event.rfid_uid || "-")}</td>
+          <td>${escapeHTML(event.nama || "-")}</td>
+          <td>${escapeHTML(event.nim || "-")}</td>
+          <td><span class="status ${registered ? "" : "reject"}">${escapeHTML(statusLabel)}</span></td>
+          <td>${escapeHTML(event.website_order_match || (event.event_type === "registration" ? "Pendaftaran kartu" : "-"))}</td>
+        </tr>`;
+    }).join("") : '<tr><td colspan="6" class="empty">Belum ada aktivitas tap yang tercatat.</td></tr>';
+}
+
+async function pollRFIDScans() {
+    if (rfidPollBusy || window.location.protocol === "file:") return;
+    rfidPollBusy = true;
+    try {
+        const url = "./api/latest-rfid.php?after_id=" + encodeURIComponent(rfidScanCursor);
+        const response = await fetch(url, { cache: "no-store" });
+        const data = await response.json();
+        if (!response.ok || data.status !== "ok" || !Array.isArray(data.events)) return;
+        const events = data.events;
+        if (!rfidPollingInitialized) {
+            rfidScanHistory = events.slice(-10).reverse();
+            if (events.length) rfidScanCursor = Math.max(...events.map(e => Number(e.id) || 0));
+            rfidPollingInitialized = true;
+            renderRFIDScanTable();
+            return;
+        }
+        let changed = false;
+        for (const event of events) {
+            const id = Number(event.id) || 0;
+            if (id <= rfidScanCursor) continue;
+            event.website_order_match = tandaiPesananDariRFID(event);
+            rfidScanHistory.unshift(event);
+            rfidScanCursor = id;
+            changed = true;
+        }
+        if (changed) {
+            rfidScanHistory = rfidScanHistory.slice(0, 10);
+            renderRFIDScanTable();
+            loadRFIDStudents();
+            const newest = events[events.length - 1];
+            if (newest && newest.event_type === "registration" && newest.status === "registered") {
+                showRFIDMessage("Kartu berhasil didaftarkan untuk " + (newest.nama || newest.nim) + ".", "success");
+                document.getElementById("rfidStudentName").value = "";
+                document.getElementById("rfidStudentNim").value = "";
+                document.getElementById("rfidStudentMajor").value = "";
+            }
+        }
+    } catch (error) {
+        // Tidak mengganggu fungsi website jika API belum aktif.
+        console.debug("Polling RFID belum tersedia:", error.message);
+    } finally {
+        rfidPollBusy = false;
+    }
+}
+
+function mulaiPollingRFID() {
+    pollRFIDScans();
+    setInterval(pollRFIDScans, 2000);
+}
+
+function renderRFIDTableFallback() {
+    const table = document.getElementById("rfidTable");
+    if (table) table.innerHTML = '<tr><td colspan="6" class="empty">Data RFID mahasiswa diambil dari MySQL.</td></tr>';
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function statusBadge(
+    status
+){
+
+    let className = "";
+
+
+    if(
+        status ===
+        "Menunggu Konfirmasi"
+    ){
+
+        className =
+            "wait";
+
+    }
+
+
+    if(
+        status ===
+        "Ditolak"
+    ){
+
+        className =
+            "reject";
+
+    }
+
+
+    if(
+        status ===
+        "Dikembalikan"
+    ){
+
+        className =
+            "returned";
+
+    }
+
+
+    return `
+
+        <span
+            class="status ${className}">
+
+            ${escapeHTML(status)}
+
+        </span>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SECURITY SEDERHANA
+===================================================== */
+
+function escapeHTML(
+    value
+){
+
+    return String(value ?? "")
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   SAAT WEBSITE DIBUKA
+===================================================== */
+
+window.addEventListener(
+    "load",
+    function(){
+
+        getBooks();
+
+
+        const session =
+            getSession();
+
+
+        if(
+            session &&
+            session.role === "user" &&
+            getCurrentUser()
+        ){
+
+            showUserDashboard();
+
+        }
+
+
+        else if(
+            session &&
+            session.role === "admin"
+        ){
+
+            showAdminDashboard();
+
+        }
+
+
+        else{
+
+            showPage(
+                "startPage"
+            );
+
+        }
+
+        // Polling event RFID dari PHP/MySQL agar tap muncul di website.
+        mulaiPollingRFID();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
